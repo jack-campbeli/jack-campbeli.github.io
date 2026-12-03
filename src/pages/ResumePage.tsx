@@ -7,10 +7,7 @@ export default function ResumePage() {
   return (
     <div className="page-shell">
       <section className={`${styles.hero} section-card`}>
-        <div>
-
-          <h1 className={styles.name}>Jack Campbell</h1>
-        </div>
+        <h1 className="page-title">Jack Campbell</h1>
         <div className={styles.links}>
           <a href="/resume/jack-campbell-2027.pdf" download>Download resume (2027 PDF)</a>
           <a href="mailto:jackwilliamleecampbell@gmail.com">Email</a>
@@ -37,20 +34,24 @@ export default function ResumePage() {
         <div className={styles.sectionHeader}>
           <h2>Relevant Experience</h2>
         </div>
-        <div className={styles.entries}>
+        <div>
           <ResumeEntry location="Remote" date="November 2025 – Present">
-            <strong>Tendo Systems — Associate Product Engineer</strong><br /><br />
+            <h3>Tendo Systems — Associate Product Engineer</h3>
             <p>Formerly Associate Software Engineer</p>
             <ul className={styles.bullets}>
               <li>Owned the production integration of an existing PSI-90 calculator into Tendo’s patient safety analytics capability. Drove implementation, validation, and production release in collaboration with senior architecture leadership.</li>
               <li>Co-developed a greenfield CMS healthcare analytics pipeline in one month. Independently implemented core distributed processing stages for patient risk-factor analysis, clinical evidence generation, and scoring and prioritization of documentation improvement opportunities.</li>
               <li>Independently designed and implemented an end-to-end clinical observations ingestion pipeline and an extensible framework for standardizing clinical measurements across hospital systems, preserving data integrity and transformation traceability.</li>
             </ul>
-            <p className={styles.entryTech}>Python, PySpark, Databricks, SQL, AWS, pandas, pytest, CI/CD</p>
+            <div className={styles.entryTech}>
+              {['Python', 'PySpark', 'Databricks', 'SQL', 'AWS', 'pandas', 'pytest', 'CI/CD'].map(t => (
+                <SkillChip key={t} label={t} small />
+              ))}
+            </div>
           </ResumeEntry>
 
           <ResumeEntry location="Walnut Creek, CA" date="August 2024 – November 2025">
-            <strong>VWHousen &amp; Associates - Project Engineer/Software Engineer</strong><br /><br />
+            <h3>VWHousen &amp; Associates - Project Engineer/Software Engineer</h3>
             Independently led technical development and project management efforts to design, implement, and deploy custom software solutions automating municipal water and wastewater infrastructure workflows. Collaborated closely with stakeholders and civil engineers to identify key automation opportunities, translate operational requirements into effective software solutions, and significantly enhance productivity and efficiency by reducing critical engineering processes from weeks to days.
             <div className={styles.entryTech}>
               {['Python', 'PyQt5', 'Pandas', 'PuLP', 'NumPy', 'PyInstaller', 'Excel', 'OOP'].map(t => (
@@ -60,12 +61,12 @@ export default function ResumePage() {
           </ResumeEntry>
 
           <ResumeEntry location="Boston, MA" date="February – May 2024">
-            <strong>BOSTON UNIVERSITY - CDS DS 719 Inaugural Teaching Assistant</strong><br /><br />
+            <h3>BOSTON UNIVERSITY - CDS DS 719 Inaugural Teaching Assistant</h3>
             Drove course design by actively shaping structure, content, and grading through direct collaboration with the professor. Led efforts to shift the course toward a hands-on, communication-focused format that equipped students to engage effectively with diverse, non-technical stakeholders in applied data science and computer science contexts.
           </ResumeEntry>
 
           <ResumeEntry location="Boston, MA" date="March 2024">
-            <strong>MassMutual Data Days 4 Good 2024 Hackathon: BU DEI - Developer/Project Lead</strong><br /><br />
+            <h3>MassMutual Data Days 4 Good 2024 Hackathon: BU DEI - Developer/Project Lead</h3>
             Developed and deployed an interactive{' '}
             <a href="https://github.com/BU-Spark/dd4g-bu-tech-majors-survey" target="_blank" rel="noopener noreferrer">Shiny application</a>
             {' '}in a 4-day sprint with a mixed undergraduate and graduate team, enabling dynamic exploration and visualization of student survey data. Managed project scoping, designed intuitive data interactions, and collaborated closely with stakeholders and team members to align visualization tools with survey objectives.
@@ -111,10 +112,10 @@ export default function ResumePage() {
         <div className={styles.sectionHeader}>
           <h2>Education</h2>
         </div>
-        <div className={styles.entries}>
+        <div>
           <ResumeEntry location="Boston, MA" date="May 2024">
-            <strong>BOSTON UNIVERSITY</strong><br /><br />
-            <strong>M.S. Data Science</strong>; <em>Dean&apos;s List: Fall 2023</em><br /><br />
+            <h3>BOSTON UNIVERSITY</h3>
+            <p><strong>M.S. Data Science</strong> · <em>Dean&apos;s List: Fall 2023</em></p>
             Relevant Coursework: GCP principles, classifiers,{' '}
             <a href="https://docs.google.com/document/d/1NOsExgqH_jEV_oVRPdMx0JZHlDWQFi6wJADeJ9WZqEo/edit?tab=t.0" target="_blank" rel="noopener noreferrer">OLS regression</a>
             , reinforcement learning, deep learning principles,{' '}
@@ -123,8 +124,8 @@ export default function ResumePage() {
           </ResumeEntry>
 
           <ResumeEntry location="Boston, MA" date="May 2023">
-            <strong>BOSTON UNIVERSITY</strong><br /><br />
-            <strong>B.A. Computer Science</strong>; <em>Dean&apos;s List: Fall 2022</em><br /><br />
+            <h3>BOSTON UNIVERSITY</h3>
+            <p><strong>B.A. Computer Science</strong> · <em>Dean&apos;s List: Fall 2022</em></p>
             Relevant Coursework: Data structures and algorithms, software engineering principles/OOP, SQL-like database principles, scrum/agile methodologies and projects.
           </ResumeEntry>
         </div>
@@ -134,7 +135,7 @@ export default function ResumePage() {
         <div className={styles.sectionHeader}>
           <h2>Highlighted University Projects</h2>
         </div>
-        <div className={styles.projectGrid}>
+        <div>
           <ProjectCard
             title="Department of Defense Research (2023)"
             href="https://github.com/jack-campbeli/DoD-ds701"

@@ -8,29 +8,29 @@ The site introduces Jack through his progression from municipal engineering auto
 
 ## Typography, color, and dimensions
 
-The font stack is `'Manrope', 'Avenir Next', 'Segoe UI', sans-serif`. Body text is 16px with 1.65 line height. The homepage headline uses `clamp(2.4rem, 4.8vw, 3.8rem)`, 1.08 line height, and a 17ch maximum width. Main case-study paragraphs have a 67ch maximum width. Inline links in main paragraphs and lists are underlined, with a 0.2em underline offset.
+The font stack is `'Manrope', 'Avenir Next', 'Segoe UI', sans-serif`. Body text is 16px with 1.58 line height. Page titles share a fluid 34–56px scale, section titles range from 24–34px, and project headings range from 18–24px. The homepage headline uses 1.08 line height and a 21ch maximum width. Case-study paragraphs have a 68ch maximum width. Inline links in main paragraphs and lists are underlined, with a 0.2em underline offset.
 
 The light theme uses warm paper: background `#fbf7f2`, surface `#fffdf9`, soft surface `#f5ede2`, text `#233136`, muted text `#5f6d71`, terracotta accent `#c75d35` and stronger accent `#9d4324`, and link blue `#2b6f8b`. The dark theme uses ink: background `#12181b`, surface `#182126`, soft surface `#223038`, text `#edf1ee`, muted text `#a8b6b8`, accent `#de845f` and stronger accent `#f0b090`, and links `#88bfd6`.
 
 Primary actions use paired foreground/background tokens in both themes. Light: `--color-cta-bg: #233136`, `--color-cta-text: #fffdf9`, hover background `#182124`. Dark: background `#edf1ee`, text `#12181b`, hover background `#ffffff`. The header monogram uses the original warm gradient, with dark lettering in dark mode for contrast.
 
-The shared wrapper is 1120px maximum, including its padding under global border-box sizing. Horizontal padding is `clamp(18px, 4vw, 32px)`. Narrow content is 760px maximum. Section gaps use `clamp(24px, 4vw, 40px)` and larger page-shell gaps use `clamp(32px, 5.5vw, 56px)`. Radius tokens are 16px small, 24px medium, and 30px large. Some existing controls retain pill radii, and the About portrait computes a 34px radius; the tokens are not a claim that every corner is identical. Shared section cards have a subtle border, a soft shadow, and 16–22px of padding. Nested resume entries and project cards use 14–18px. Existing shadow tokens and Firefox-specific fallbacks remain in source.
+The shared wrapper is 1120px maximum, including its padding under global border-box sizing. Horizontal padding is `clamp(18px, 4vw, 32px)`. Narrow content is 760px maximum. Major sections are separated by 28–44px. Rounded outer panels use 18–28px of padding and a 20–28px radius. Titles, paragraphs, and captions sit closer together. Related work and resume entries share their section’s outer padding and use thin horizontal dividers. Portrait corners use the 16px small radius.
 
 The complete CSS custom-property values, including dark overrides, are recorded directly from `src/styles/variables.css` in `.impeccable/design.json`.
 
 ## Page composition
 
-Home starts with a two-column introduction in a rounded card and a 280px portrait column. The existing portrait is displayed at 4:5 with the medium radius and a visible name/role caption. “Explore my work” is a pill-shaped primary action with a 44px minimum height; the adjacent resume link uses the outlined pill style.
+Home opens with a two-column introduction and a 180–264px portrait column. The photo is cropped to 4:5 on larger screens. Its caption gives Jack’s name, role, and location. The two pill actions have a 44px minimum height.
 
-Selected work consists of three rounded case-study cards. Each desktop row places context and a title beside a short description of the work, using 0.8fr/1.2fr columns. These are articles, not full-card link targets. A compact tools line follows. The career chronology sits in one shared section card. Three smaller linked projects follow in a three-column grid, then a simple contact invitation.
+The heading and introduction for selected work sit together above one rounded panel. Inside it, each project pairs a title column with a wider description column. The chronology uses this same column alignment. Three smaller projects follow in a three-column grid, then a contact invitation.
 
-About pairs the same portrait with career context, education, and resume/contact links. Its lower sections describe actual creative and teaching work rather than generic values or invented interests. Resume retains its section-card layout, full experience and education, educational links, skills, and downloadable sanitized PDF. Apps and Desktop Please retain their existing setup, support, and privacy paths.
+About pairs a portrait with a biography and uses two equally wide columns for the creative and teaching sections. The resume groups experience, education, skills, and projects by section. Location and date sit beside each role, and the PDF download is the primary action. Apps and Desktop Please retain their setup, support, and privacy paths.
 
 ## Responsive layout and interaction
 
-At 760px and below, Home's introduction, section introduction, case-study rows, chronology, and other-project grid become single-column layouts. The portrait remains at most 280px. Resume also stacks at 760px. Other retained breakpoints are 860px for About, 780px for the header's hamburger navigation, 640px for the compact header with its contact CTA hidden, and 720px for the shared page-title line height. The body has a 320px minimum width.
+At 720px and below, Home stacks project titles above descriptions, the portrait and caption share one compact row, and the smaller projects stack. About puts the portrait beside the greeting with the biography below. Resume places location and date above each role and stacks the header actions at 760px. The minimum supported width is 320px.
 
-The header has a pill-shaped surfaced container that uses a 28px radius on narrow screens, route links, theme control, and desktop contact action. A sticky inner wrapper is constrained by the existing header rail; do not describe it as a viewport-persistent overlay. The mobile menu uses an expanded-state button and closes after pathname changes. Footer contact and profile links remain.
+The pill-shaped header holds route links, a theme control, and the desktop contact action. Navigation collapses at 780px, and the compact header hides the contact action at 640px. The mobile menu exposes its expanded state and closes on navigation. The sticky header is constrained by the header rail. Footer contact and profile links remain available.
 
 Theme initialization follows the system preference, including the early HTML initialization. The explicit theme control updates the root `data-theme` and browser theme-color metadata. Until a manual toggle, the mounted app follows system preference changes. A manual choice lasts for that mounted session; there is no local-storage persistence.
 

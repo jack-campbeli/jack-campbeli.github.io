@@ -1,7 +1,7 @@
 .site {
   --header-height: 0px;
-  --header-travel-distance: clamp(34px, 5vw, 56px);
-  --header-settle-gap: clamp(18px, 3vw, 28px);
+  --header-travel-distance: clamp(8px, 1vw, 16px);
+  --header-settle-gap: clamp(12px, 1.5vw, 20px);
   display: flex;
   flex-direction: column;
   min-height: 100vh;

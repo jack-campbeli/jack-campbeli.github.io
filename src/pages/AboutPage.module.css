@@ -1,31 +1,35 @@
 .hero {
   display: grid;
-  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
-  gap: clamp(24px, 5vw, 40px);
-  align-items: center;
+  grid-template-columns: clamp(180px, 24vw, 288px) minmax(0, 1fr);
+  grid-template-areas: 'photo title' 'photo bio';
+  column-gap: var(--column-gap);
+  row-gap: 12px;
+}
+
+.hero h1 {
+  grid-area: title;
+  margin: 0;
 }
 
 .photoWrap {
-  display: flex;
-  justify-content: center;
+  grid-area: photo;
 }
 
 .photo {
-  width: min(100%, 300px);
-  aspect-ratio: 4 / 5;
-  border-radius: calc(var(--radius-lg) + 4px);
-  object-fit: cover;
   display: block;
-  box-shadow: var(--shadow-lift);
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
 }
 
 .copy {
-  max-width: 44rem;
+  grid-area: bio;
+  max-width: 68ch;
 }
 
 .lead {
-  max-width: 34rem;
-  font-size: 1.08rem;
+  font-size: clamp(1rem, 0.95rem + 0.24vw, 1.125rem);
   color: var(--color-muted);
 }
 
@@ -33,7 +37,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 28px;
+  margin-top: 18px;
 }
 
 .primaryLink,
@@ -41,8 +45,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 0 20px;
+  min-height: 44px;
+  padding: 0 16px;
   border-radius: 999px;
   font-weight: 700;
   text-decoration: none;
@@ -75,42 +79,28 @@
 
 .grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
-.list {
-  margin: 0;
-  padding-left: 1.25rem;
-  color: var(--color-muted);
+.card h2 {
+  font-size: var(--subheading-size);
+  margin-bottom: 10px;
 }
 
-.list li + li {
-  margin-top: 10px;
-}
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 88px;
+    grid-template-areas: 'title photo' 'bio bio';
+    align-items: center;
+    gap: 16px;
+  }
 
-.snapshotList {
-  display: grid;
-  gap: 18px;
-}
+  .photo {
+    height: 96px;
+  }
 
-.snapshotLabel {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--color-muted);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-@media screen and (max-width: 860px) {
-  .hero,
   .grid {
     grid-template-columns: 1fr;
   }
-}
-
-.card > p:last-child {
-  margin-bottom: 0;
 }

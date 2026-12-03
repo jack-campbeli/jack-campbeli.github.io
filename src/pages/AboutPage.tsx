@@ -5,9 +5,9 @@ export default function AboutPage() {
   return (
     <div className="page-shell">
       <section className={`${styles.hero} section-card`}>
+        <h1 className="page-title">Hi, I’m Jack.</h1>
         <div className={styles.photoWrap}><img src="/images/profile_photo.jpeg" alt="Jack Campbell" className={styles.photo} width="600" height="750" /></div>
         <div className={styles.copy}>
-          <h1 className="page-title">Hi, I’m Jack.</h1>
           <p className={styles.lead}>My work has taken me from water and wastewater engineering workflows to healthcare analytics. In both, the first job is understanding the problem well enough to build something useful.</p>
           <p>I’m based in the San Francisco Bay Area. I studied Computer Science and Data Science at Boston University, earning my B.A. in 2023 and M.S. in 2024.</p>
           <p>At VWHousen &amp; Associates, I worked directly with civil engineers and independently built software to automate their workflows. Today, as an Associate Product Engineer at Tendo Systems, I work on distributed data processing, production integrations, and clinical data standardization.</p>

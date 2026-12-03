@@ -25,38 +25,40 @@ export default function HomePage() {
           <p>I build the data pipelines behind Tendo’s healthcare analytics, from bringing new measures into the product to making hospital data usable across systems.</p>
         </div>
 
-        <article className={`${styles.case} section-card`}>
-          <div>
-            <p className={styles.context}>Patient safety</p>
-            <h3>Bringing PSI-90 into production</h3>
-          </div>
-          <div>
-            <p>I led the integration of an existing calculator for PSI-90, a measure that combines several indicators of hospital patient safety, into Tendo’s analytics pipeline.</p>
-            <p>I identified what the calculator still needed before it could run in the pipeline, worked with our senior architect to close those gaps, and led the implementation, testing, and release.</p>
-          </div>
-        </article>
+        <div className={`${styles.caseList} section-card`}>
+          <article className={styles.case}>
+            <div>
+              <p className={styles.context}>Patient safety</p>
+              <h3>Bringing PSI-90 into production</h3>
+            </div>
+            <div>
+              <p>I led the integration of an existing calculator for PSI-90, a measure that combines several indicators of hospital patient safety, into Tendo’s analytics pipeline.</p>
+              <p>I identified what the calculator still needed before it could run in the pipeline, worked with our senior architect to close those gaps, and led the implementation, testing, and release.</p>
+            </div>
+          </article>
 
-        <article className={`${styles.case} section-card`}>
-          <div>
-            <p className={styles.context}>Clinical documentation</p>
-            <h3>Building a CMS analytics pipeline in one month</h3>
-          </div>
-          <div>
-            <p>Our team built a new healthcare analytics pipeline in a month to help prioritize cases where clinical documentation could be improved.</p>
-            <p>I built core processing stages that analyze patient risk factors, gather the supporting clinical evidence, and score which cases to review first.</p>
-          </div>
-        </article>
+          <article className={styles.case}>
+            <div>
+              <p className={styles.context}>Clinical documentation</p>
+              <h3>Building a CMS analytics pipeline in one month</h3>
+            </div>
+            <div>
+              <p>Our team built a new healthcare analytics pipeline in a month to help prioritize cases where clinical documentation could be improved.</p>
+              <p>I built core processing stages that analyze patient risk factors, gather the supporting clinical evidence, and score which cases to review first.</p>
+            </div>
+          </article>
 
-        <article className={`${styles.case} section-card`}>
-          <div>
-            <p className={styles.context}>Hospital data</p>
-            <h3>Standardizing clinical measurements across hospitals</h3>
-          </div>
-          <div>
-            <p>Hospitals record clinical measurements in different formats, which makes them hard to use together. I independently designed and built a pipeline to bring those observations into Tendo and standardize them for analysis.</p>
-            <p>The framework keeps the original values and records how they were transformed. It also gives us a way to add new measurement types over time.</p>
-          </div>
-        </article>
+          <article className={styles.case}>
+            <div>
+              <p className={styles.context}>Hospital data</p>
+              <h3>Standardizing clinical measurements across hospitals</h3>
+            </div>
+            <div>
+              <p>Hospitals record clinical measurements in different formats, which makes them hard to use together. I independently designed and built a pipeline to bring those observations into Tendo and standardize them for analysis.</p>
+              <p>The framework keeps the original values and records how they were transformed. It also gives us a way to add new measurement types over time.</p>
+            </div>
+          </article>
+        </div>
 
         <p className={styles.tools}>Tools I used across these projects include Python, PySpark, Databricks, SQL, and AWS.</p>
       </section>

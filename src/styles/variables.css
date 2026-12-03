@@ -39,14 +39,16 @@
   --color-nav-active-ring: rgba(42, 58, 63, 0.08);
   --radius-sm: 16px;
   --radius-md: 24px;
-  --radius-lg: 30px;
+  --radius-lg: clamp(20px, 2vw, 28px);
   --wrapper-max-width: 1120px;
   --wrapper-padding: clamp(18px, 4vw, 32px);
   --content-max-width: 760px;
-  --card-padding: clamp(16px, 2vw, 22px);
-  --card-padding-compact: clamp(14px, 1.65vw, 18px);
-  --section-gap: clamp(24px, 4vw, 40px);
-  --section-gap-lg: clamp(32px, 5.5vw, 56px);
+  --card-padding: clamp(18px, 2.2vw, 28px);
+  --display-size: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem);
+  --heading-size: clamp(1.5rem, 1.23rem + 1.1vw, 2.125rem);
+  --subheading-size: clamp(1.125rem, 1rem + 0.64vw, 1.5rem);
+  --column-gap: clamp(20px, 3vw, 40px);
+  --section-gap: clamp(28px, 3.4vw, 44px);
 }
 
 :root[data-theme='dark'] {
