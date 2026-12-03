@@ -22,7 +22,7 @@ The complete CSS custom-property values, including dark overrides, are recorded 
 
 Home starts with a two-column introduction in a rounded card and a 280px portrait column. The existing portrait is displayed at 4:5 with the medium radius and a visible name/role caption. “Explore my work” is a pill-shaped primary action with a 44px minimum height; the adjacent resume link uses the outlined pill style.
 
-Selected work consists of three rounded case-study cards. Each desktop row places context and a title beside substantive paragraphs and a contribution takeaway, using 0.8fr/1.2fr columns. These are articles, not full-card link targets. A compact tools line follows. The career chronology sits in one shared section card. Three smaller linked projects follow in a three-column grid, then a simple contact invitation.
+Selected work consists of three rounded case-study cards. Each desktop row places context and a title beside a short description of the work, using 0.8fr/1.2fr columns. These are articles, not full-card link targets. A compact tools line follows. The career chronology sits in one shared section card. Three smaller linked projects follow in a three-column grid, then a simple contact invitation.
 
 About pairs the same portrait with career context, education, and resume/contact links. Its lower sections describe actual creative and teaching work rather than generic values or invented interests. Resume retains its section-card layout, full experience and education, educational links, skills, and downloadable sanitized PDF. Apps and Desktop Please retain their existing setup, support, and privacy paths.
 

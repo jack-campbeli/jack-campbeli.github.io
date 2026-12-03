@@ -46,7 +46,7 @@
 .context { font-size: 0.84rem; color: var(--color-accent-strong); margin-bottom: 14px; font-weight: 700; }
 .case h3 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); line-height: 1.2; letter-spacing: -0.025em; max-width: 24ch; text-wrap: balance; }
 .case p { max-width: 67ch; }
-.case .takeaway { font-size: 0.94rem; color: var(--color-muted); margin: 22px 0 0; }
+.case p:last-child { margin-bottom: 0; }
 .tools { padding-top: 4px; color: var(--color-muted); font-size: 0.9rem; }
 .career { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(28px, 6vw, 80px); padding: clamp(24px, 4vw, 44px);  }
 .career article { margin-bottom: 28px; }

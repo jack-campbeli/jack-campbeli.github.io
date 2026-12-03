@@ -21,22 +21,44 @@ export default function HomePage() {
 
       <section id="selected-work" className={styles.work}>
         <div className={styles.sectionIntro}>
-          <h2>From an idea to production.</h2>
-          <p>Three projects at Tendo, and three different kinds of ownership: integrating an existing system, delivering alongside a team, and designing a new foundation.</p>
+          <h2>Selected work at Tendo</h2>
+          <p>I build the data pipelines behind Tendo’s healthcare analytics, from bringing new measures into the product to making hospital data usable across systems.</p>
         </div>
+
         <article className={`${styles.case} section-card`}>
-          <div><p className={styles.context}>Tendo Systems · Production integration</p><h3>Making patient safety analytics a product feature</h3></div>
-          <div><p>I owned the production integration of an existing PSI-90 calculator into Tendo’s healthcare analytics pipeline. PSI-90 is a composite patient safety measure.</p><p>The difficult part was working out what was ready, what was missing, and how the pieces should fit. I identified gaps, worked with our senior architect to resolve dependencies, and drove implementation, validation, and release.</p><p className={styles.takeaway}>My contribution: taking an existing calculator into production as a usable analytics capability.</p></div>
+          <div>
+            <p className={styles.context}>Patient safety</p>
+            <h3>Bringing PSI-90 into production</h3>
+          </div>
+          <div>
+            <p>I led the integration of an existing calculator for PSI-90, a measure that combines several indicators of hospital patient safety, into Tendo’s analytics pipeline.</p>
+            <p>I identified what the calculator still needed before it could run in the pipeline, worked with our senior architect to close those gaps, and led the implementation, testing, and release.</p>
+          </div>
         </article>
+
         <article className={`${styles.case} section-card`}>
-          <div><p className={styles.context}>Tendo Systems · Collaborative delivery</p><h3>A new CMS analytics pipeline in one month</h3></div>
-          <div><p>I co-developed a greenfield healthcare analytics pipeline in a month, bringing a long-planned product initiative into delivery.</p><p>My responsibility was core distributed processing: patient risk-factor analysis, clinical evidence generation, and scoring and prioritization of documentation improvement opportunities.</p><p className={styles.takeaway}>My contribution: independently implementing substantial processing stages within a shared delivery effort.</p></div>
+          <div>
+            <p className={styles.context}>Clinical documentation</p>
+            <h3>Building a CMS analytics pipeline in one month</h3>
+          </div>
+          <div>
+            <p>Our team built a new healthcare analytics pipeline in a month to help prioritize cases where clinical documentation could be improved.</p>
+            <p>I built core processing stages that analyze patient risk factors, gather the supporting clinical evidence, and score which cases to review first.</p>
+          </div>
         </article>
+
         <article className={`${styles.case} section-card`}>
-          <div><p className={styles.context}>Tendo Systems · Independent system design</p><h3>Different hospitals. Data that can work together.</h3></div>
-          <div><p>Clinical measurements arrive in different forms across hospital systems. Downstream analytics need a consistent foundation without losing the meaning of the original data.</p><p>I independently designed and built an end-to-end clinical observations ingestion pipeline and an extensible standardization framework, with architectural review. The work made observations available for downstream processing while preserving source data and transformation traceability.</p><p className={styles.takeaway}>My contribution: a reusable foundation for standardizing more clinical measurements over time.</p></div>
+          <div>
+            <p className={styles.context}>Hospital data</p>
+            <h3>Standardizing clinical measurements across hospitals</h3>
+          </div>
+          <div>
+            <p>Hospitals record clinical measurements in different formats, which makes them hard to use together. I independently designed and built a pipeline to bring those observations into Tendo and standardize them for analysis.</p>
+            <p>The framework keeps the original values and records how they were transformed. It also gives us a way to add new measurement types over time.</p>
+          </div>
         </article>
-        <p className={styles.tools}>Working with Python, PySpark, Databricks, SQL, and AWS.</p>
+
+        <p className={styles.tools}>Tools I used across these projects include Python, PySpark, Databricks, SQL, and AWS.</p>
       </section>
 
       <section className={`${styles.career} section-card`}>
