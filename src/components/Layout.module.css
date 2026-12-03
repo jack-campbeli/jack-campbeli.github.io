@@ -20,33 +20,6 @@
   z-index: 20;
 }
 
-.site::before,
-.site::after {
-  content: '';
-  position: fixed;
-  inset: auto;
-  pointer-events: none;
-  z-index: -1;
-}
-
-.site::before {
-  top: -140px;
-  left: -100px;
-  width: 420px;
-  height: 420px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--color-blob-warm) 0%, rgba(230, 163, 118, 0) 72%);
-}
-
-.site::after {
-  right: -180px;
-  bottom: -140px;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--color-blob-cool) 0%, rgba(110, 170, 184, 0) 68%);
-}
-
 @supports (-moz-appearance: none) {
   .headerSticky {
     will-change: transform;

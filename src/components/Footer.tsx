@@ -8,8 +8,8 @@ export default function Footer() {
           <div className={styles.copy}>
             <p className={styles.title}>Jack Campbell</p>
             <p className={styles.description}>
-              Based in the San Francisco Bay Area and focused on thoughtful,
-              collaborative software.
+              Healthcare data engineering, civil-engineering automation,
+              and the work of turning a problem into useful software.
             </p>
           </div>
 

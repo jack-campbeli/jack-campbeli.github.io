@@ -98,3 +98,6 @@
     padding: 22px;
   }
 }
+
+.bullets { padding-left: 1.25rem; }
+.bullets li + li { margin-top: 14px; }

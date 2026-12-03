@@ -7,3 +7,6 @@ vendor
 .sass-cache
 .jekyll-cache
 .jekyll-metadata
+
+# Local review captures; selected evidence lives in docs/screenshots.
+.impeccable/review/
