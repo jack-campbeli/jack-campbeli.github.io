@@ -4,7 +4,7 @@ import styles from './AboutPage.module.css'
 export default function AboutPage() {
   return (
     <div className="page-shell">
-      <section className={styles.hero}>
+      <section className={`${styles.hero} section-card`}>
         <div className={styles.photoWrap}><img src="/images/profile_photo.jpeg" alt="Jack Campbell" className={styles.photo} width="600" height="750" /></div>
         <div className={styles.copy}>
           <h1 className="page-title">Hi, I’m Jack.</h1>
@@ -16,8 +16,8 @@ export default function AboutPage() {
         </div>
       </section>
       <section className={styles.grid}>
-        <article className={styles.card}><h2 className="section-heading">A creative side to the technical work</h2><p>During my BU SPARK! fellowship, I helped build <a href="https://github.com/jack-campbeli/Synth-Sense" target="_blank" rel="noopener noreferrer">Synth Sense</a>, a generative art application using computer vision and environmental APIs. I led the Scrum team and contributed to the application itself.</p><p>I also build small tools like <Link to="/apps/desktop-please">Desktop Please</Link>, a Safari extension for requesting desktop Reddit.</p></article>
-        <article className={styles.card}><h2 className="section-heading">Making technical ideas understandable</h2><p>As a teaching assistant for Product Management for Data Science, I helped shape a hands-on course focused on communicating with non-technical stakeholders.</p><p>That same thread runs through my engineering work: understanding someone else’s process, making technical decisions clear, and delivering software they can use.</p></article>
+        <article className={`${styles.card} section-card`}><h2 className="section-heading">A creative side to the technical work</h2><p>During my BU SPARK! fellowship, I helped build <a href="https://github.com/jack-campbeli/Synth-Sense" target="_blank" rel="noopener noreferrer">Synth Sense</a>, a generative art application using computer vision and environmental APIs. I led the Scrum team and contributed to the application itself.</p><p>I also build small tools like <Link to="/apps/desktop-please">Desktop Please</Link>, a Safari extension for requesting desktop Reddit.</p></article>
+        <article className={`${styles.card} section-card`}><h2 className="section-heading">Making technical ideas understandable</h2><p>As a teaching assistant for Product Management for Data Science, I helped shape a hands-on course focused on communicating with non-technical stakeholders.</p><p>That same thread runs through my engineering work: understanding someone else’s process, making technical decisions clear, and delivering software they can use.</p></article>
       </section>
     </div>
   )

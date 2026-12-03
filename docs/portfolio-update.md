@@ -2,7 +2,7 @@
 
 Implement the requested personal, career-focused portfolio on a review branch using the existing React/Vite stack. Preserve routes, educational links, portrait, Apps/support/privacy pages, theme controls, and deployment configuration.
 
-Design: an engineering profile with warm paper surfaces, ink typography, terracotta details, a portrait introduction, long-form selected work, and a compact chronology. The content leads; avoid generic principles cards and invented personal interests. Existing Manrope and theme tokens remain, with quieter framing and fewer nested containers.
+Design: an engineering profile with warm paper surfaces, ink typography, terracotta details, a portrait introduction, long-form selected work, and a compact chronology. The content leads; avoid generic principles cards and invented personal interests. The original Manrope, background gradients, rounded surfaces, soft shadows, and pill controls frame the updated content.
 
 Implementation:
 - [x] Replace homepage with a personal introduction, the three agreed Tendo case studies, earlier automation work, and linked university work.

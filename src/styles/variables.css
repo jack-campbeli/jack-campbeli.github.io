@@ -37,9 +37,9 @@
   --shadow-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.25);
   --color-accent-hover-border: rgba(222, 132, 95, 0.34);
   --color-nav-active-ring: rgba(42, 58, 63, 0.08);
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 12px;
+  --radius-sm: 16px;
+  --radius-md: 24px;
+  --radius-lg: 30px;
   --wrapper-max-width: 1120px;
   --wrapper-padding: clamp(18px, 4vw, 32px);
   --content-max-width: 760px;

@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
   gap: clamp(24px, 5vw, 40px);
-  padding: 12px 0 24px;
+  padding: clamp(24px, 5vw, 40px);
   align-items: center;
 }
 
@@ -17,7 +17,7 @@
   border-radius: calc(var(--radius-lg) + 4px);
   object-fit: cover;
   display: block;
-
+  box-shadow: var(--shadow-lift);
 }
 
 .copy {
