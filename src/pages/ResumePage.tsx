@@ -33,7 +33,7 @@ export default function ResumePage() {
         </div>
       </section>
 
-      <section className={`${styles.section} section-card`}>
+      <section className="section-card">
         <div className={styles.sectionHeader}>
           <h2>Relevant Experience</h2>
         </div>
@@ -78,7 +78,7 @@ export default function ResumePage() {
         </div>
       </section>
 
-      <section className={`${styles.section} section-card`}>
+      <section className="section-card">
         <div className={styles.sectionHeader}>
           <h2>Technical Skills</h2>
         </div>
@@ -107,7 +107,7 @@ export default function ResumePage() {
         </div>
       </section>
 
-      <section className={`${styles.section} section-card`}>
+      <section className="section-card">
         <div className={styles.sectionHeader}>
           <h2>Education</h2>
         </div>
@@ -130,7 +130,7 @@ export default function ResumePage() {
         </div>
       </section>
 
-      <section className={`${styles.section} section-card`}>
+      <section className="section-card">
         <div className={styles.sectionHeader}>
           <h2>Highlighted University Projects</h2>
         </div>

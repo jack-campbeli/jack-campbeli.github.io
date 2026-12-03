@@ -3,7 +3,7 @@
   grid-template-columns: minmax(150px, 190px) 1fr;
   align-items: flex-start;
   gap: 22px;
-  padding: 22px;
+  padding: var(--card-padding-compact);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface-inset);
@@ -34,6 +34,5 @@
   .entry {
     grid-template-columns: 1fr;
     gap: 14px;
-    padding: 20px;
   }
 }

@@ -2,7 +2,6 @@
   display: grid;
   grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
   gap: clamp(24px, 5vw, 40px);
-  padding: clamp(24px, 5vw, 40px);
   align-items: center;
 }
 
@@ -80,10 +79,6 @@
   gap: 18px;
 }
 
-.card {
-  padding: 28px;
-}
-
 .list {
   margin: 0;
   padding-left: 1.25rem;
@@ -114,4 +109,8 @@
   .grid {
     grid-template-columns: 1fr;
   }
+}
+
+.card > p:last-child {
+  margin-bottom: 0;
 }

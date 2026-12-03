@@ -14,7 +14,7 @@ The light theme uses warm paper: background `#fbf7f2`, surface `#fffdf9`, soft s
 
 Primary actions use paired foreground/background tokens in both themes. Light: `--color-cta-bg: #233136`, `--color-cta-text: #fffdf9`, hover background `#182124`. Dark: background `#edf1ee`, text `#12181b`, hover background `#ffffff`. The header monogram uses the original warm gradient, with dark lettering in dark mode for contrast.
 
-The shared wrapper is 1120px maximum, including its padding under global border-box sizing. Horizontal padding is `clamp(18px, 4vw, 32px)`. Narrow content is 760px maximum. Section gaps use `clamp(24px, 4vw, 40px)` and larger page-shell gaps use `clamp(32px, 5.5vw, 56px)`. Radius tokens are 16px small, 24px medium, and 30px large. Some existing controls retain pill radii, and the About portrait computes a 34px radius; the tokens are not a claim that every corner is identical. Shared section cards have a subtle border and a soft shadow. Existing shadow tokens and Firefox-specific fallbacks remain in source.
+The shared wrapper is 1120px maximum, including its padding under global border-box sizing. Horizontal padding is `clamp(18px, 4vw, 32px)`. Narrow content is 760px maximum. Section gaps use `clamp(24px, 4vw, 40px)` and larger page-shell gaps use `clamp(32px, 5.5vw, 56px)`. Radius tokens are 16px small, 24px medium, and 30px large. Some existing controls retain pill radii, and the About portrait computes a 34px radius; the tokens are not a claim that every corner is identical. Shared section cards have a subtle border, a soft shadow, and 16–22px of padding. Nested resume entries and project cards use 14–18px. Existing shadow tokens and Firefox-specific fallbacks remain in source.
 
 The complete CSS custom-property values, including dark overrides, are recorded directly from `src/styles/variables.css` in `.impeccable/design.json`.
 
@@ -28,7 +28,7 @@ About pairs the same portrait with career context, education, and resume/contact
 
 ## Responsive layout and interaction
 
-At 760px and below, Home's introduction, section introduction, case-study rows, chronology, and other-project grid become single-column layouts. The portrait remains at most 280px; case cards keep at least 22px of padding. Resume also stacks at 760px. Other retained breakpoints are 860px for About, 780px for the header's hamburger navigation, 640px for the compact header with its contact CTA hidden, and 720px for the shared page-title line height. The body has a 320px minimum width.
+At 760px and below, Home's introduction, section introduction, case-study rows, chronology, and other-project grid become single-column layouts. The portrait remains at most 280px. Resume also stacks at 760px. Other retained breakpoints are 860px for About, 780px for the header's hamburger navigation, 640px for the compact header with its contact CTA hidden, and 720px for the shared page-title line height. The body has a 320px minimum width.
 
 The header has a pill-shaped surfaced container that uses a 28px radius on narrow screens, route links, theme control, and desktop contact action. A sticky inner wrapper is constrained by the existing header rail; do not describe it as a viewport-persistent overlay. The mobile menu uses an expanded-state button and closes after pathname changes. Footer contact and profile links remain.
 

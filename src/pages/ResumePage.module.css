@@ -3,7 +3,6 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  padding: clamp(24px, 5vw, 36px);
 }
 
 .name {
@@ -52,10 +51,6 @@
   border-color: #6b7280;
 }
 
-.section {
-  padding: 28px;
-}
-
 .sectionHeader {
   margin-bottom: 18px;
 }
@@ -92,10 +87,6 @@
   .hero {
     align-items: flex-start;
     flex-direction: column;
-  }
-
-  .section {
-    padding: 22px;
   }
 }
 

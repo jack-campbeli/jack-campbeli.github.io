@@ -56,6 +56,8 @@
       "--wrapper-max-width": "1120px",
       "--wrapper-padding": "clamp(18px, 4vw, 32px)",
       "--content-max-width": "760px",
+      "--card-padding": "clamp(16px, 2vw, 22px)",
+      "--card-padding-compact": "clamp(14px, 1.65vw, 18px)",
       "--section-gap": "clamp(24px, 4vw, 40px)",
       "--section-gap-lg": "clamp(32px, 5.5vw, 56px)"
     },
@@ -121,7 +123,7 @@
     "homeCaseStudy": {
       "columns": "minmax(0, 0.8fr) minmax(0, 1.2fr)",
       "gap": "clamp(28px, 6vw, 80px)",
-      "padding": "clamp(22px, 4vw, 36px)",
+      "padding": "var(--card-padding)",
       "paragraphMaxWidth": "67ch"
     },
     "homePrimaryAction": {

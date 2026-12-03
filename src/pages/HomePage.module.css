@@ -1,4 +1,4 @@
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: clamp(32px, 6vw, 80px); align-items: center; padding: clamp(24px, 4vw, 34px); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: clamp(32px, 6vw, 80px); align-items: center; }
 .title { font-size: clamp(2.4rem, 4.8vw, 3.8rem); line-height: 1.08; letter-spacing: -0.035em; max-width: 17ch; text-wrap: balance; margin-bottom: 28px; }
 .intro { max-width: 58ch; font-size: 1.12rem; color: var(--color-muted); }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; font-weight: 700; }
@@ -42,23 +42,21 @@
 .sectionIntro h2, .career > h2, .other > h2, .close h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.16; letter-spacing: -0.025em; }
 .sectionIntro p { color: var(--color-muted); margin: 0; }
 .work { scroll-margin-top: 28px; }
-.case { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 6vw, 80px); padding: clamp(22px, 4vw, 36px); margin-bottom: 18px; }
+.case { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 6vw, 80px); margin-bottom: 18px; }
 .context { font-size: 0.84rem; color: var(--color-accent-strong); margin-bottom: 14px; font-weight: 700; }
 .case h3 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); line-height: 1.2; letter-spacing: -0.025em; max-width: 24ch; text-wrap: balance; }
 .case p { max-width: 67ch; }
 .case p:last-child { margin-bottom: 0; }
 .tools { padding-top: 4px; color: var(--color-muted); font-size: 0.9rem; }
-.career { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(28px, 6vw, 80px); padding: clamp(24px, 4vw, 44px);  }
+.career { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(28px, 6vw, 80px); }
 .career article { margin-bottom: 28px; }
 .career span { font-size: 0.85rem; color: var(--color-muted); }
 .career h3 { font-size: 1.2rem; margin: 8px 0 12px; letter-spacing: -0.02em; }
 .career p { margin-bottom: 0; }
 .other > h2 { margin-bottom: 32px; }
 .otherGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.otherGrid article { padding: 24px; }
 .otherGrid h3 { font-size: 1.15rem; margin-bottom: 12px; line-height: 1.4; letter-spacing: -0.015em; }
-.otherGrid p { font-size: 0.95rem; color: var(--color-muted); }
-.close { padding: clamp(24px, 4vw, 36px); }
+.otherGrid p { margin-bottom: 0; font-size: 0.95rem; color: var(--color-muted); }
 .close h2 { margin-bottom: 24px; }
 .close a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 28px; font-weight: 700; }
 @media (max-width: 760px) {
