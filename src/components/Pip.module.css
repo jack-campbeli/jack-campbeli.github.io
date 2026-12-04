@@ -65,9 +65,12 @@
   }
 
   .character::after {
-    height: 50.77%;
+    /* Each of the 42 rendered views includes headroom for the toss. */
+    inset: -25.641% auto auto -9.574%;
+    width: 119.149%;
+    height: 83.077%;
     background-image: url('../assets/pip-cap.webp');
-    transform-origin: 53% 64%;
+    background-size: 100% 4200%;
   }
 
   .button[data-greeting] .body {
@@ -80,7 +83,7 @@
   }
 
   .button[data-greeting] .character::after {
-    animation: capSpin 1000ms both;
+    animation: capSpin 1260ms steps(41, end) both;
   }
 }
 
@@ -95,14 +98,8 @@
 }
 
 @keyframes capSpin {
-  0% { transform: translateY(0) rotate(0) rotateY(0); }
-  12% { transform: translateY(1px) rotate(-9deg) rotateY(-12deg); }
-  36% { transform: translateY(-7px) rotate(-12deg) rotateY(105deg); }
-  54% { transform: translateY(-8px) rotate(3deg) rotateY(220deg); }
-  72% { transform: translateY(-4px) rotate(7deg) rotateY(335deg); }
-  84% { transform: translateY(1px) rotate(-4deg) rotateY(360deg); }
-  93% { transform: translateY(-1px) rotate(2deg) rotateY(360deg); }
-  100% { transform: translateY(0) rotate(0) rotateY(360deg); }
+  from { background-position: center top; }
+  to { background-position: center bottom; }
 }
 
 @media (prefers-reduced-motion: reduce) {
