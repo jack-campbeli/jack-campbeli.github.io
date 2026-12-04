@@ -48,42 +48,28 @@
   }
 }
 
-/* The idle artwork stays intact. The cap and uncovered head occupy the
-   same coordinates during the trick, so the float and blink keep time. */
 @media (prefers-reduced-motion: no-preference) {
-  .character::before, .character::after {
+  .character::before {
+    /* The 42 views use the idle portrait's pixel density. Each column
+       contains 21 poses, including the headroom needed for the toss. */
     content: '';
     position: absolute;
-    inset: 0;
-    visibility: hidden;
-    pointer-events: none;
-    background: center top / 100% auto no-repeat;
-  }
-
-  .character::before {
-    background-image: url('../assets/pip-bare.webp');
-  }
-
-  .character::after {
-    /* Each of the 42 rendered views includes headroom for the toss. */
     inset: -25.641% auto auto -9.574%;
     width: 119.149%;
     height: 83.077%;
-    background-image: url('../assets/pip-cap.webp');
-    background-size: 100% 4200%;
+    visibility: hidden;
+    pointer-events: none;
+    background: url('../assets/pip-cap.webp') left top / 200% 2100% no-repeat;
   }
 
   .button[data-greeting] .body {
-    visibility: hidden;
+    /* The sheet supplies the crown and upper face above this join. */
+    clip-path: inset(56.9% 0 0);
   }
 
-  .button[data-greeting] .character::before,
-  .button[data-greeting] .character::after {
+  .button[data-greeting] .character::before {
     visibility: visible;
-  }
-
-  .button[data-greeting] .character::after {
-    animation: capSpin 1260ms steps(41, end) both;
+    animation: capSpin 1260ms steps(20, end) both;
   }
 }
 
@@ -98,8 +84,14 @@
 }
 
 @keyframes capSpin {
-  from { background-position: center top; }
-  to { background-position: center bottom; }
+  /* Poses 0–20 are in the left column and 21–41 in the right. */
+  0% { background-position: left top; }
+  48.78049% {
+    background-position: left bottom;
+    animation-timing-function: step-end;
+  }
+  51.21951% { background-position: right top; }
+  100% { background-position: right bottom; }
 }
 
 @media (prefers-reduced-motion: reduce) {
