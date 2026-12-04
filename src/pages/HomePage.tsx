@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import NavCard from '../components/NavCard'
 import styles from './HomePage.module.css'
 
 export default function HomePage() {
@@ -73,15 +74,37 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className={styles.other}>
+      <section id="other-projects" className={styles.other}>
         <h2>A few other things I’ve made</h2>
         <div className={styles.otherGrid}>
-          <article className="section-card"><h3><Link to="/apps/desktop-please">Desktop Please</Link></h3><p>A small Safari extension for requesting desktop Reddit. Setup, support, and privacy information live here.</p></article>
-          <article className="section-card"><h3><a href="https://github.com/jack-campbeli/Synth-Sense" target="_blank" rel="noopener noreferrer">Synth Sense</a></h3><p>A BU SPARK! team project combining computer vision, environmental APIs, and generative art. I led the Scrum team and contributed to development.</p></article>
-          <article className="section-card"><h3><a href="https://github.com/jack-campbeli/DoD-ds701" target="_blank" rel="noopener noreferrer">Following federal spending</a></h3><p>University research exploring defense budgets and contracts through the USASpending.gov API.</p></article>
+          <NavCard
+            to="/apps/desktop-please"
+            label="Desktop Please"
+            description="A Safari extension I built to request the desktop version of Reddit on iPhone and iPad."
+          />
+          <NavCard
+            href="https://github.com/jack-campbeli/Synth-Sense"
+            label="Synth Sense"
+            description="At BU SPARK!, I led the Scrum team and helped build an app that turns computer vision and environmental data into generative art."
+          />
+          <NavCard
+            href="https://github.com/jack-campbeli/DoD-ds701"
+            label="Following federal spending"
+            description="I used public spending data to explore how defense budgets changed over time and where the largest contracts went."
+          />
         </div>
       </section>
-      <section className={`${styles.close} section-card`}><h2>Let’s talk software, data,<br />or a process worth improving.</h2><a href="mailto:jackwilliamleecampbell@gmail.com">Email me</a><Link to="/about">More about me</Link></section>
+
+      <section className={styles.close}>
+        <div>
+          <h2>Thanks for stopping by.</h2>
+          <p>If one of these projects reminds you of something you’re working on, I’d love to hear about it.</p>
+        </div>
+        <div className={styles.contactLinks}>
+          <a className={styles.primary} href="mailto:jackwilliamleecampbell@gmail.com">Say hello by email</a>
+          <Link to="/about">More about me</Link>
+        </div>
+      </section>
     </div>
   )
 }
