@@ -15,7 +15,7 @@ export default function Pip() {
     greetingTimer.current = window.setTimeout(() => {
       greetingTimer.current = undefined
       setGreeting(false)
-    }, 850)
+    }, 1000)
   }
 
   return (

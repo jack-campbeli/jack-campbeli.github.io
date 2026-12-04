@@ -21,7 +21,6 @@
 .character {
   display: block;
   position: relative;
-  transform-origin: 52% 80%;
 }
 
 .body, .eyes {
@@ -49,8 +48,40 @@
   }
 }
 
-.button[data-greeting] .character {
-  animation: hop 850ms ease-in-out;
+/* The idle artwork stays intact. The cap and uncovered head occupy the
+   same coordinates during the trick, so the float and blink keep time. */
+@media (prefers-reduced-motion: no-preference) {
+  .character::before, .character::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    pointer-events: none;
+    background: center top / 100% auto no-repeat;
+  }
+
+  .character::before {
+    background-image: url('../assets/pip-bare.webp');
+  }
+
+  .character::after {
+    height: 50.77%;
+    background-image: url('../assets/pip-cap.webp');
+    transform-origin: 53% 64%;
+  }
+
+  .button[data-greeting] .body {
+    visibility: hidden;
+  }
+
+  .button[data-greeting] .character::before,
+  .button[data-greeting] .character::after {
+    visibility: visible;
+  }
+
+  .button[data-greeting] .character::after {
+    animation: capSpin 1000ms both;
+  }
 }
 
 @keyframes drift {
@@ -63,12 +94,15 @@
   59.5% { transform: scaleY(0.08); }
 }
 
-@keyframes hop {
-  0%, 100% { transform: none; }
-  16% { transform: translateY(1px) rotate(-7deg) scale(1.07, 0.9); }
-  42% { transform: translateY(-5px) rotate(9deg) scale(0.96, 1.04); }
-  67% { transform: translateY(1px) rotate(-3deg) scale(1.04, 0.94); }
-  84% { transform: translateY(-1px) rotate(1deg); }
+@keyframes capSpin {
+  0% { transform: translateY(0) rotate(0) rotateY(0); }
+  12% { transform: translateY(1px) rotate(-9deg) rotateY(-12deg); }
+  36% { transform: translateY(-7px) rotate(-12deg) rotateY(105deg); }
+  54% { transform: translateY(-8px) rotate(3deg) rotateY(220deg); }
+  72% { transform: translateY(-4px) rotate(7deg) rotateY(335deg); }
+  84% { transform: translateY(1px) rotate(-4deg) rotateY(360deg); }
+  93% { transform: translateY(-1px) rotate(2deg) rotateY(360deg); }
+  100% { transform: translateY(0) rotate(0) rotateY(360deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
