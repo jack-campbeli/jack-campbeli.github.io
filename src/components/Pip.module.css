@@ -29,6 +29,12 @@
   user-select: none;
 }
 
+.face {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
 .gaze {
   /* Registration of the original eye artwork within the body sprite. */
   position: absolute;
@@ -48,28 +54,63 @@
   }
 }
 
+/* Every pose, including rest, shares the same image plane and light. */
+.frame {
+  display: none;
+  position: absolute;
+  left: -11.70213%;
+  top: -31.28205%;
+  width: 123.40426%;
+  height: 131.28205%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.columns {
+  display: block;
+  width: 300%;
+  height: 100%;
+}
+
+.sheet {
+  display: block;
+  width: 100%;
+  height: 1600%;
+  max-width: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .character::before {
-    /* The 42 views use the idle portrait's pixel density. Each column
-       contains 21 poses, including the headroom needed for the toss. */
-    content: '';
-    position: absolute;
-    inset: -25.641% auto auto -9.574%;
-    width: 119.149%;
-    height: 83.077%;
+  .button {
+    --toss-time: 1380ms;
+  }
+
+  .button[data-ready] .frame {
+    display: block;
+  }
+
+  .button[data-ready] .body {
     visibility: hidden;
-    pointer-events: none;
-    background: url('../assets/pip-cap.webp') left top / 200% 2100% no-repeat;
   }
 
-  .button[data-greeting] .body {
-    /* The sheet supplies the crown and upper face above this join. */
-    clip-path: inset(56.9% 0 0);
+  /* The sheet holds three columns of sixteen poses. */
+  .button[data-ready][data-greeting] .columns {
+    animation: capColumn var(--toss-time) steps(3, jump-none) both;
   }
 
-  .button[data-greeting] .character::before {
-    visibility: visible;
-    animation: capSpin 1260ms steps(20, end) both;
+  .button[data-ready][data-greeting] .sheet {
+    animation: capRow calc(var(--toss-time) / 3) steps(16, jump-none) 3 both;
+  }
+
+  /* Let the brim pass in front of the eyes while Pip follows the toss. */
+  .button[data-ready][data-greeting] .face {
+    mask-image: url('../assets/pip-eye-mask.webp');
+    mask-size: 100% 4800%;
+    mask-repeat: no-repeat;
+    animation: eyeCover var(--toss-time) steps(48, jump-none) both;
+  }
+
+  .button[data-ready][data-greeting] .gaze {
+    animation: followCap var(--toss-time) ease-in-out;
   }
 }
 
@@ -83,15 +124,31 @@
   59.5% { transform: scaleY(0.08); }
 }
 
-@keyframes capSpin {
-  /* Poses 0–20 are in the left column and 21–41 in the right. */
-  0% { background-position: left top; }
-  48.78049% {
-    background-position: left bottom;
-    animation-timing-function: step-end;
-  }
-  51.21951% { background-position: right top; }
-  100% { background-position: right bottom; }
+@keyframes capColumn {
+  from { transform: translateX(0); }
+  to { transform: translateX(-66.66667%); }
+}
+
+@keyframes capRow {
+  from { transform: translateY(0); }
+  to { transform: translateY(-93.75%); }
+}
+
+@keyframes eyeCover {
+  from { mask-position: 0 0%; }
+  to { mask-position: 0 100%; }
+}
+
+@keyframes followCap {
+  0%, 100% { translate: 0 0; }
+  16% { translate: -0.5px 0.3px; }
+  41%, 57% { translate: 0.9px -1.3px; }
+  83% { translate: -0.4px 0.3px; }
+}
+
+.button:not([data-ready])[data-greeting] .eyes {
+  animation: none;
+  transform: scaleY(0.3);
 }
 
 @media (prefers-reduced-motion: reduce) {

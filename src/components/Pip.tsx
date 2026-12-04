@@ -1,21 +1,21 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState, type AnimationEvent } from 'react'
 import body from '../assets/pip.webp'
 import eyes from '../assets/pip-eyes.webp'
+import toss from '../assets/pip-cap.webp'
 import styles from './Pip.module.css'
 
 export default function Pip() {
   const [greeting, setGreeting] = useState(false)
-  const greetingTimer = useRef<number>()
+  const [sheetReady, setSheetReady] = useState(false)
 
-  useEffect(() => () => window.clearTimeout(greetingTimer.current), [])
+  useEffect(() => {
+    if (!greeting || sheetReady) return
+    const blink = window.setTimeout(() => setGreeting(false), 370)
+    return () => window.clearTimeout(blink)
+  }, [greeting, sheetReady])
 
-  function sayHello() {
-    if (greetingTimer.current !== undefined) return
-    setGreeting(true)
-    greetingTimer.current = window.setTimeout(() => {
-      greetingTimer.current = undefined
-      setGreeting(false)
-    }, 1260)
+  function finishToss(event: AnimationEvent<HTMLPictureElement>) {
+    if (event.target === event.currentTarget) setGreeting(false)
   }
 
   return (
@@ -25,13 +25,29 @@ export default function Pip() {
       aria-label="Say hello to Pip"
       title="Say hello to Pip"
       data-greeting={greeting || undefined}
-      onClick={sayHello}
+      data-ready={sheetReady || undefined}
+      onClick={() => setGreeting(true)}
     >
       <span className={styles.float} aria-hidden="true">
         <span className={styles.character}>
           <img className={styles.body} src={body} alt="" draggable={false} />
-          <span className={styles.gaze}>
-            <img className={styles.eyes} src={eyes} alt="" draggable={false} />
+          <span className={styles.frame}>
+            <picture className={styles.columns} onAnimationEnd={finishToss}>
+              <source media="(prefers-reduced-motion: reduce)" srcSet={body} />
+              <img
+                className={styles.sheet}
+                src={toss}
+                alt=""
+                draggable={false}
+                onLoad={({ currentTarget }) => setSheetReady(currentTarget.currentSrc === currentTarget.src)}
+                onError={() => setSheetReady(false)}
+              />
+            </picture>
+          </span>
+          <span className={styles.face}>
+            <span className={styles.gaze}>
+              <img className={styles.eyes} src={eyes} alt="" draggable={false} />
+            </span>
           </span>
         </span>
       </span>
