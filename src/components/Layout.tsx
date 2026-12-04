@@ -40,11 +40,11 @@ export default function Layout({ children }: { children: ReactNode }) {
 
     setHeaderHeight(headerElement.getBoundingClientRect().height)
 
-    const resizeObserver = new ResizeObserver((entries) => {
-      setHeaderHeight(entries[0].contentRect.height)
+    const resizeObserver = new ResizeObserver(() => {
+      setHeaderHeight(headerElement.getBoundingClientRect().height)
     })
 
-    resizeObserver.observe(headerElement)
+    resizeObserver.observe(headerElement, { box: 'border-box' })
 
     return () => {
       resizeObserver.disconnect()

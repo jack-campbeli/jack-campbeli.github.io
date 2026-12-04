@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useState, type MouseEvent } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import Pip from './Pip'
 import styles from './Header.module.css'
 
 const navLinks = [
@@ -43,13 +44,13 @@ const Header = forwardRef<HTMLElement, HeaderProps>(function Header(
     <header ref={ref} className={styles.header}>
       <div className="wrapper">
         <div className={styles.inner}>
-          <Link to="/" className={styles.brand}>
-            <span className={styles.brandMark}>JC</span>
-            <span className={styles.brandText}>
+          <div className={styles.identity}>
+            <Pip />
+            <Link to="/" className={styles.brandText}>
               <span className={styles.brandName}>Jack Campbell</span>
               <span className={styles.brandRole}>Software engineer</span>
-            </span>
-          </Link>
+            </Link>
+          </div>
 
           <button
             className={styles.menuButton}

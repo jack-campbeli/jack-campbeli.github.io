@@ -1,20 +1,20 @@
 .card {
-  padding: clamp(24px, 5vw, 48px);
   overflow-wrap: anywhere;
 }
 
 .card p,
 .card li {
-  max-width: 48rem;
-  line-height: 1.75;
+  max-width: 68ch;
+  line-height: 1.58;
 }
 
 .card p {
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .card h3 {
-  margin: 1.8rem 0 0.5rem;
+  font-size: 1.125rem;
+  margin: 1.25rem 0 0.4rem;
 }
 
 .card ol {
@@ -22,7 +22,7 @@
 }
 
 .card li {
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .card a {
@@ -33,4 +33,8 @@
 .card > a:first-child {
   display: block;
   margin-bottom: 1.5rem;
+}
+
+.card > p:last-child {
+  margin-bottom: 0;
 }

@@ -13,7 +13,7 @@ html {
 body {
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.58;
   color: var(--color-text);
   background:
     radial-gradient(circle at top left, var(--color-glow-warm), transparent 26%),
@@ -63,8 +63,9 @@ a:hover {
 }
 
 h1, h2, h3, h4 {
-  line-height: 1.1;
-  letter-spacing: -0.04em;
+  line-height: 1.18;
+  text-wrap: balance;
+  letter-spacing: -0.025em;
 }
 
 hr {
@@ -74,7 +75,7 @@ hr {
 }
 
 p {
-  margin-bottom: 1em;
+  margin-bottom: 0.75em;
 }
 
 img {
@@ -104,4 +105,11 @@ select {
 
 .route-loader {
   height: 32px;
+}
+
+/* Clear inline links and a calm reading surface in either theme. */
+main p a, main li a { text-decoration: underline; text-underline-offset: 0.2em; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }

@@ -1,0 +1,158 @@
+.button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.float {
+  width: 40px;
+  animation: drift 4.6s ease-in-out infinite;
+}
+
+.character {
+  display: block;
+  position: relative;
+}
+
+.body, .eyes {
+  display: block;
+  width: 100%;
+  user-select: none;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gaze {
+  /* Registration of the original eye artwork within the body sprite. */
+  position: absolute;
+  left: 47.234%;
+  top: 35.656%;
+  width: 25.957%;
+  transition: transform 220ms ease-out;
+}
+
+.eyes {
+  animation: blink 6.8s linear infinite;
+}
+
+@media (hover: hover) {
+  .button:hover .gaze {
+    transform: translate(1px, -0.5px);
+  }
+}
+
+/* Every pose, including rest, shares the same image plane and light. */
+.frame {
+  display: none;
+  position: absolute;
+  left: -11.70213%;
+  top: -31.28205%;
+  width: 123.40426%;
+  height: 131.28205%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.columns {
+  display: block;
+  width: 300%;
+  height: 100%;
+}
+
+.sheet {
+  display: block;
+  width: 100%;
+  height: 1600%;
+  max-width: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    --toss-time: 1380ms;
+  }
+
+  .button[data-ready] .frame {
+    display: block;
+  }
+
+  .button[data-ready] .body {
+    visibility: hidden;
+  }
+
+  /* The sheet holds three columns of sixteen poses. */
+  .button[data-ready][data-greeting] .columns {
+    animation: capColumn var(--toss-time) steps(3, jump-none) both;
+  }
+
+  .button[data-ready][data-greeting] .sheet {
+    animation: capRow calc(var(--toss-time) / 3) steps(16, jump-none) 3 both;
+  }
+
+  /* Let the brim pass in front of the eyes while Pip follows the toss. */
+  .button[data-ready][data-greeting] .face {
+    mask-image: url('../assets/pip-eye-mask.webp');
+    mask-size: 100% 4800%;
+    mask-repeat: no-repeat;
+    animation: eyeCover var(--toss-time) steps(48, jump-none) both;
+  }
+
+  .button[data-ready][data-greeting] .gaze {
+    animation: followCap var(--toss-time) ease-in-out;
+  }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(-0.5px, 1px) rotate(-2deg); }
+  48% { transform: translate(1px, -1.8px) rotate(2deg); }
+}
+
+@keyframes blink {
+  0%, 58%, 61%, 100% { transform: scaleY(1); }
+  59.5% { transform: scaleY(0.08); }
+}
+
+@keyframes capColumn {
+  from { transform: translateX(0); }
+  to { transform: translateX(-66.66667%); }
+}
+
+@keyframes capRow {
+  from { transform: translateY(0); }
+  to { transform: translateY(-93.75%); }
+}
+
+@keyframes eyeCover {
+  from { mask-position: 0 0%; }
+  to { mask-position: 0 100%; }
+}
+
+@keyframes followCap {
+  0%, 100% { translate: 0 0; }
+  16% { translate: -0.5px 0.3px; }
+  41%, 57% { translate: 0.9px -1.3px; }
+  83% { translate: -0.4px 0.3px; }
+}
+
+.button:not([data-ready])[data-greeting] .eyes {
+  animation: none;
+  transform: scaleY(0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button[data-greeting] .eyes {
+    transform: scaleY(0.3);
+  }
+}

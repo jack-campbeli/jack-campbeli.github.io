@@ -5,79 +5,19 @@ export default function AboutPage() {
   return (
     <div className="page-shell">
       <section className={`${styles.hero} section-card`}>
-        <div className={styles.photoWrap}>
-          <img
-            src="/images/profile_photo.jpeg"
-            alt="Jack Campbell"
-            className={styles.photo}
-          />
-        </div>
-
+        <h1 className="page-title">Hi, I’m Jack.</h1>
+        <div className={styles.photoWrap}><img src="/images/profile_photo.jpeg" alt="Jack Campbell" className={styles.photo} width="600" height="750" /></div>
         <div className={styles.copy}>
-          <p className="eyebrow">About</p>
-          <h1 className="page-title">Hi, I&apos;m Jack.</h1>
-          <p className={styles.lead}>
-            I&apos;m a software engineer who enjoys the kind of work that feels
-            both technically sharp and genuinely useful to the people around it.
-          </p>
-          <p>
-            I completed both my B.A. in Computer Science and M.S. in Data
-            Science at Boston University, and I&apos;m currently working as an
-            Associate Software Engineer at Tendo Systems.
-          </p>
-          <p>
-            I like digging into technical problems, but I care just as much
-            about how the work feels in practice: how clearly it&apos;s scoped,
-            how smoothly it&apos;s delivered, and how easy it is for other
-            people to build on afterward.
-          </p>
-          <p>
-            Collaborative environments tend to bring out my best work. I enjoy
-            shared problem solving, thoughtful iteration, and helping technical
-            ideas land in a way that feels clear and approachable.
-          </p>
-          <div className={styles.actions}>
-            <Link to="/resume" className={styles.primaryLink}>
-              View resume
-            </Link>
-            <a
-              href="mailto:jackwilliamleecampbell@gmail.com"
-              className={styles.secondaryLink}
-            >
-              Get in touch
-            </a>
-          </div>
+          <p className={styles.lead}>My work has taken me from water and wastewater engineering workflows to healthcare analytics. In both, the first job is understanding the problem well enough to build something useful.</p>
+          <p>I’m based in the San Francisco Bay Area. I studied Computer Science and Data Science at Boston University, earning my B.A. in 2023 and M.S. in 2024.</p>
+          <p>At VWHousen &amp; Associates, I worked directly with civil engineers and independently built software to automate their workflows. Today, as an Associate Product Engineer at Tendo Systems, I work on distributed data processing, production integrations, and clinical data standardization.</p>
+          <p>The PSI-90 integration taught me that writing code can be the straightforward part. Figuring out the state of an existing system, identifying dependencies, and working through decisions with an architect mattered just as much.</p>
+          <div className={styles.actions}><Link to="/resume" className={styles.primaryLink}>View resume</Link><a href="mailto:jackwilliamleecampbell@gmail.com" className={styles.secondaryLink}>Get in touch</a></div>
         </div>
       </section>
-
       <section className={styles.grid}>
-        <article className={`${styles.card} section-card`}>
-          <p className="eyebrow">What matters to me</p>
-          <h2 className="section-heading">A few constants in how I work</h2>
-          <ul className={styles.list}>
-            <li>Clear communication beats avoidable complexity.</li>
-            <li>Good software should feel dependable and easy to navigate.</li>
-            <li>Strong teams usually come from generosity, curiosity, and follow-through.</li>
-          </ul>
-        </article>
-
-        <article className={`${styles.card} section-card`}>
-          <p className="eyebrow">Snapshot</p>
-          <div className={styles.snapshotList}>
-            <div>
-              <span className={styles.snapshotLabel}>Based in</span>
-              <strong>San Francisco Bay Area</strong>
-            </div>
-            <div>
-              <span className={styles.snapshotLabel}>Studied at</span>
-              <strong>Boston University</strong>
-            </div>
-            <div>
-              <span className={styles.snapshotLabel}>Interested in</span>
-              <strong>Software, data, and collaborative product work</strong>
-            </div>
-          </div>
-        </article>
+        <article className={`${styles.card} section-card`}><h2 className="section-heading">A creative side to the technical work</h2><p>During my BU SPARK! fellowship, I helped build <a href="https://github.com/jack-campbeli/Synth-Sense" target="_blank" rel="noopener noreferrer">Synth Sense</a>, a generative art application using computer vision and environmental APIs. I led the Scrum team and contributed to the application itself.</p><p>I also build small tools like <Link to="/apps/desktop-please">Desktop Please</Link>, a Safari extension for requesting desktop Reddit.</p></article>
+        <article className={`${styles.card} section-card`}><h2 className="section-heading">Making technical ideas understandable</h2><p>As a teaching assistant for Product Management for Data Science, I helped shape a hands-on course focused on communicating with non-technical stakeholders.</p><p>That same thread runs through my engineering work: understanding someone else’s process, making technical decisions clear, and delivering software they can use.</p></article>
       </section>
     </div>
   )

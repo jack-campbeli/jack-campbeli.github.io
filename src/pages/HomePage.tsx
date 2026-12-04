@@ -1,143 +1,108 @@
 import { Link } from 'react-router-dom'
 import NavCard from '../components/NavCard'
-import ProjectCard from '../components/ProjectCard'
 import styles from './HomePage.module.css'
 
 export default function HomePage() {
   return (
     <div className="page-shell">
-      <section className={`${styles.hero} ${styles.heroSurface} section-card`}>
-        <div className={styles.heroCopy}>
-          <p className="eyebrow">Bay Area software engineer</p>
-          <h1 className={styles.heroTitle}>
-            Thoughtful software, clean interfaces, and collaborative work that
-            feels easy to be part of.
-          </h1>
-          <p className={styles.heroText}>
-            I&apos;m Jack Campbell. I build reliable systems with a background
-            in software engineering and data science, and I like helping teams
-            move from fuzzy ideas to polished outcomes.
-          </p>
-
-          <div className={styles.heroActions}>
-            <Link to="/resume" className={styles.primaryAction}>
-              View resume
-            </Link>
-            <Link to="/about" className={styles.secondaryAction}>
-              More about me
-            </Link>
+      <section className={`${styles.hero} section-card`}>
+        <div>
+          <h1 className={styles.title}>Hi, I’m Jack.<br />I turn complex data into working software.</h1>
+          <p className={styles.intro}>I’m a Bay Area engineer at Tendo Systems, building healthcare data pipelines and taking analytics features into production. Before that, I built tools that helped civil engineers turn weeks of work into days.</p>
+          <div className={styles.actions}>
+            <a className={styles.primary} href="#selected-work">Explore my work</a>
+            <Link to="/resume" className={styles.secondary}>Resume &amp; experience</Link>
           </div>
         </div>
+        <figure className={styles.portrait}>
+          <img src="/images/profile_photo.jpeg" alt="Jack Campbell" width="600" height="750" />
+          <figcaption>Jack Campbell<br /><span>Software &amp; data engineering · Bay Area</span></figcaption>
+        </figure>
+      </section>
 
-        <div className={styles.heroPanel}>
-          <div className={styles.panelItem}>
-            <span className={styles.panelLabel}>Currently</span>
-            <strong>Associate Software Engineer at Tendo Systems</strong>
-          </div>
-          <div className={styles.panelItem}>
-            <span className={styles.panelLabel}>Focus</span>
-            <strong>Product-minded engineering, data fluency, and smooth UX</strong>
-          </div>
-          <div className={styles.panelItem}>
-            <span className={styles.panelLabel}>Style</span>
-            <strong>Calm, collaborative, detail-first, and practical</strong>
-          </div>
+      <section id="selected-work" className={styles.work}>
+        <div className={styles.sectionIntro}>
+          <h2>Selected work at Tendo</h2>
+          <p>I build the data pipelines behind Tendo’s healthcare analytics, from bringing new measures into the product to making hospital data usable across systems.</p>
+        </div>
+
+        <div className={`${styles.caseList} section-card`}>
+          <article className={styles.case}>
+            <div>
+              <p className={styles.context}>Patient safety</p>
+              <h3>Bringing PSI-90 into production</h3>
+            </div>
+            <div>
+              <p>I led the integration of an existing calculator for PSI-90, a measure that combines several indicators of hospital patient safety, into Tendo’s analytics pipeline.</p>
+              <p>I identified what the calculator still needed before it could run in the pipeline, worked with our senior architect to close those gaps, and led the implementation, testing, and release.</p>
+            </div>
+          </article>
+
+          <article className={styles.case}>
+            <div>
+              <p className={styles.context}>Clinical documentation</p>
+              <h3>Building a CMS analytics pipeline in one month</h3>
+            </div>
+            <div>
+              <p>Our team built a new healthcare analytics pipeline in a month to help prioritize cases where clinical documentation could be improved.</p>
+              <p>I built core processing stages that analyze patient risk factors, gather the supporting clinical evidence, and score which cases to review first.</p>
+            </div>
+          </article>
+
+          <article className={styles.case}>
+            <div>
+              <p className={styles.context}>Hospital data</p>
+              <h3>Standardizing clinical measurements across hospitals</h3>
+            </div>
+            <div>
+              <p>Hospitals record clinical measurements in different formats, which makes them hard to use together. I independently designed and built a pipeline to bring those observations into Tendo and standardize them for analysis.</p>
+              <p>The framework keeps the original values and records how they were transformed. It also gives us a way to add new measurement types over time.</p>
+            </div>
+          </article>
+        </div>
+
+        <p className={styles.tools}>Tools I used across these projects include Python, PySpark, Databricks, SQL, and AWS.</p>
+      </section>
+
+      <section className={`${styles.career} section-card`}>
+        <h2>How I got here</h2>
+        <div>
+          <article><span>2025–present</span><h3>Healthcare data at Tendo</h3><p>Associate Product Engineer, formerly Associate Software Engineer. Building on a progression from implementation to feature ownership and independent design.</p></article>
+          <article><span>2024–2025</span><h3>Software for civil engineers</h3><p>At VWHousen &amp; Associates, I independently designed, built, and deployed automation for municipal water and wastewater engineering. Working directly with civil engineers meant understanding their process before deciding what to automate.</p></article>
+          <article><span>2023–2024</span><h3>Computer science, then data science</h3><p>A B.A. in Computer Science and M.S. in Data Science at Boston University, alongside work as a teaching assistant for Product Management for Data Science.</p></article>
+          <Link to="/resume">Full experience and education</Link>
         </div>
       </section>
 
-      <section className={styles.sectionBlock}>
-        <div className={styles.sectionIntro}>
-          <p className="eyebrow">How I work</p>
-          <h2 className="section-heading">Clean and approachable is the goal.</h2>
-          <p className="section-copy">
-            The work I enjoy most sits at the intersection of clear thinking,
-            technical depth, and a user experience that never feels heavier than
-            it needs to.
-          </p>
-        </div>
-
-        <div className={styles.valueGrid}>
-          <article className={`${styles.valueCard} section-card`}>
-            <h3>Build with structure</h3>
-            <p>
-              I like systems that are easy to understand, easy to maintain, and
-              considerate about the people using them.
-            </p>
-          </article>
-          <article className={`${styles.valueCard} section-card`}>
-            <h3>Work well with others</h3>
-            <p>
-              Collaboration matters to me. Strong communication and thoughtful
-              iteration usually create the best technical outcomes.
-            </p>
-          </article>
-          <article className={`${styles.valueCard} section-card`}>
-            <h3>Keep the details smooth</h3>
-            <p>
-              The small things count. Performance, polish, layout rhythm, and
-              clarity all shape whether something feels finished.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section className={styles.sectionBlock}>
-        <div className={styles.sectionIntro}>
-          <p className="eyebrow">Start here</p>
-          <h2 className="section-heading">A quick way around the site</h2>
-          <p className="section-copy">
-            The home page gives the overview. The pages below go deeper when you
-            want more context.
-          </p>
-        </div>
-
-        <div className={styles.navCards}>
+      <section id="other-projects" className={styles.other}>
+        <h2>A few other things I’ve made</h2>
+        <div className={styles.otherGrid}>
           <NavCard
-            to="/about"
-            label="About"
-            description="A friendlier snapshot of how I think, work, and what I care about."
+            to="/apps/desktop-please"
+            label="Desktop Please"
+            description="A Safari extension I built to request the desktop version of Reddit on iPhone and iPad."
           />
           <NavCard
-            to="/resume"
-            label="Resume"
-            description="Experience, skills, education, and selected projects in one clean view."
-          />
-          <NavCard
-            href="mailto:jackwilliamleecampbell@gmail.com"
-            label="Contact"
-            description="Reach out directly if you want to talk about software, data, or collaboration."
-          />
-        </div>
-      </section>
-
-      <section className={styles.sectionBlock}>
-        <div className={styles.sectionIntro}>
-          <p className="eyebrow">Selected work</p>
-          <h2 className="section-heading">A few things I&apos;ve built</h2>
-        </div>
-
-        <div className={styles.projectGrid}>
-          <ProjectCard
-            title="Department of Defense Research"
-            href="https://github.com/jack-campbeli/DoD-ds701"
-            tech="Python / Jupyter / API research"
-          >
-            <p>
-              Budget and spending analysis built around the USASpending.gov API
-              with clear data storytelling and visualization.
-            </p>
-          </ProjectCard>
-
-          <ProjectCard
-            title="Boston University SPARK! Fellowship"
             href="https://github.com/jack-campbeli/Synth-Sense"
-            tech="React / ml5 / collaborative product build"
-          >
-            <p>
-              A team-led React application combining computer vision, external
-              APIs, and generative art in a structured sprint environment.
-            </p>
-          </ProjectCard>
+            label="Synth Sense"
+            description="At BU SPARK!, I led the Scrum team and helped build an app that turns computer vision and environmental data into generative art."
+          />
+          <NavCard
+            href="https://github.com/jack-campbeli/DoD-ds701"
+            label="Following federal spending"
+            description="I used public spending data to explore how defense budgets changed over time and where the largest contracts went."
+          />
+        </div>
+      </section>
+
+      <section className={styles.close}>
+        <div>
+          <h2>Thanks for stopping by.</h2>
+          <p>If one of these projects reminds you of something you’re working on, I’d love to hear about it.</p>
+        </div>
+        <div className={styles.contactLinks}>
+          <a className={styles.primary} href="mailto:jackwilliamleecampbell@gmail.com">Say hello by email</a>
+          <Link to="/about">More about me</Link>
         </div>
       </section>
     </div>
