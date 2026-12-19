@@ -14,7 +14,8 @@
 }
 
 .float {
-  width: 40px;
+  --pip-scale: calc(40 / 188);
+  width: calc(188px * var(--pip-scale));
   animation: drift 4.6s ease-in-out infinite;
 }
 
@@ -54,29 +55,46 @@
   }
 }
 
-/* Every pose, including rest, shares the same image plane and light. */
-.frame {
+/* Share the anchor so both layers snap to the same screen pixel. */
+.frame, .sneeze {
   display: none;
   position: absolute;
-  left: -11.70213%;
-  top: -31.28205%;
-  width: 123.40426%;
-  height: 131.28205%;
-  overflow: hidden;
+  left: calc(-22px * var(--pip-scale));
+  top: calc(-61px * var(--pip-scale));
+  transform-origin: top left;
   pointer-events: none;
 }
 
+/* Every pose, including rest, shares the same image plane and light. */
+.frame {
+  /* Crop in source pixels before scaling. Otherwise small rounding errors
+     accumulate through 16 rows and shift the last pose relative to rest. */
+  width: 232px;
+  height: 256px;
+  transform: scale(var(--pip-scale));
+  overflow: hidden;
+}
+
 .columns {
+  position: relative;
   display: block;
   width: 300%;
   height: 100%;
 }
 
 .sheet {
+  position: relative;
   display: block;
   width: 100%;
   height: 1600%;
   max-width: none;
+}
+
+/* The sneeze crop extends 4 pixels farther left and 51 higher. */
+.sneeze {
+  width: 240px;
+  height: 336px;
+  transform: scale(var(--pip-scale)) translate(-4px, -51px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -90,6 +108,22 @@
 
   .button[data-ready] .body {
     visibility: hidden;
+  }
+
+  .button[data-sneezing] .sneeze {
+    display: block;
+  }
+
+  .button[data-sneezing] :is(.body, .frame, .face) {
+    visibility: hidden;
+  }
+
+  .button[data-sneezing] .eyes {
+    animation: none;
+  }
+
+  .button[data-sneezing] .gaze {
+    transform: none;
   }
 
   /* The sheet holds three columns of sixteen poses. */
@@ -115,8 +149,14 @@
 }
 
 @keyframes drift {
-  0%, 100% { transform: translate(-0.5px, 1px) rotate(-2deg); }
-  48% { transform: translate(1px, -1.8px) rotate(2deg); }
+  0%, 100% {
+    transform: translate(calc(-0.5px * var(--pip-drift, 1)), calc(1px * var(--pip-drift, 1)))
+      rotate(calc(-2deg * var(--pip-drift, 1)));
+  }
+  48% {
+    transform: translate(calc(1px * var(--pip-drift, 1)), calc(-1.8px * var(--pip-drift, 1)))
+      rotate(calc(2deg * var(--pip-drift, 1)));
+  }
 }
 
 @keyframes blink {
@@ -125,13 +165,13 @@
 }
 
 @keyframes capColumn {
-  from { transform: translateX(0); }
-  to { transform: translateX(-66.66667%); }
+  from { left: 0; }
+  to { left: -200%; }
 }
 
 @keyframes capRow {
-  from { transform: translateY(0); }
-  to { transform: translateY(-93.75%); }
+  from { top: 0; }
+  to { top: -1500%; }
 }
 
 @keyframes eyeCover {
