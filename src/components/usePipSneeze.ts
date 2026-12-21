@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { preparePipCanvas } from './pipCanvas'
 import sheet from '../assets/pip-sneeze.webp'
 
 type Playback = {
@@ -37,16 +38,7 @@ function play(
   image: HTMLImageElement,
   done: () => void,
 ): Playback {
-  const tileWidth = image.naturalWidth / columns
-  const tileHeight = image.naturalHeight / rows
-  // Keep the full tile at 2x and above. Firefox filters the canvas again
-  // when compositing Pip's rotation. At 1x, halve it to smooth the outline.
-  const scale = Math.min(1, window.devicePixelRatio / 2)
-  const width = Math.round(tileWidth * scale)
-  const height = Math.round(tileHeight * scale)
-  context.canvas.width = width
-  context.canvas.height = height
-  context.imageSmoothingQuality = 'high'
+  const { tileWidth, tileHeight, width, height } = preparePipCanvas(context, image, columns, rows, true)
   const start = performance.now()
   let raf = 0
   let frame = -1

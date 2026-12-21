@@ -55,30 +55,27 @@
   }
 }
 
-/* Share the anchor so both layers snap to the same screen pixel. */
+/* All poses use the same plane, anchor and rotation on screen. */
 .frame, .sneeze {
   display: none;
   position: absolute;
   left: calc(-22px * var(--pip-scale));
   top: calc(-61px * var(--pip-scale));
+  width: 240px;
+  height: 336px;
   transform-origin: top left;
+  transform: scale(var(--pip-scale)) translate(-4px, -51px);
   pointer-events: none;
 }
 
-/* Every pose, including rest, shares the same image plane and light. */
 .frame {
-  /* Crop in source pixels before scaling. Otherwise small rounding errors
-     accumulate through 16 rows and shift the last pose relative to rest. */
-  width: 232px;
-  height: 256px;
-  transform: scale(var(--pip-scale));
   overflow: hidden;
 }
 
 .columns {
   position: relative;
   display: block;
-  width: 300%;
+  width: 400%;
   height: 100%;
 }
 
@@ -86,15 +83,8 @@
   position: relative;
   display: block;
   width: 100%;
-  height: 1600%;
+  height: 1200%;
   max-width: none;
-}
-
-/* The sneeze crop extends 4 pixels farther left and 51 higher. */
-.sneeze {
-  width: 240px;
-  height: 336px;
-  transform: scale(var(--pip-scale)) translate(-4px, -51px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -126,13 +116,13 @@
     transform: none;
   }
 
-  /* The sheet holds three columns of sixteen poses. */
+  /* The sheet holds four columns of twelve poses. */
   .button[data-ready][data-greeting] .columns {
-    animation: capColumn var(--toss-time) steps(3, jump-none) both;
+    animation: capColumn var(--toss-time) steps(4, jump-none) both;
   }
 
   .button[data-ready][data-greeting] .sheet {
-    animation: capRow calc(var(--toss-time) / 3) steps(16, jump-none) 3 both;
+    animation: capRow calc(var(--toss-time) / 4) steps(12, jump-none) 4 both;
   }
 
   /* Let the brim pass in front of the eyes while Pip follows the toss. */
@@ -166,12 +156,12 @@
 
 @keyframes capColumn {
   from { left: 0; }
-  to { left: -200%; }
+  to { left: -300%; }
 }
 
 @keyframes capRow {
   from { top: 0; }
-  to { top: -1500%; }
+  to { top: -1100%; }
 }
 
 @keyframes eyeCover {
