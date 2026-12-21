@@ -14,9 +14,9 @@ type Release = {
   greet: () => void
 }
 
-const lastFrame = 207
-const tileWidth = 160
-const tileHeight = 224
+const columns = 16
+const rows = 13
+const lastFrame = columns * rows - 1
 const activity = ['pointerdown', 'pointermove', 'keydown', 'click', 'scroll', 'wheel']
 
 // Release a held breath backwards. Once the cap is loose, finish the
@@ -37,9 +37,11 @@ function play(
   image: HTMLImageElement,
   done: () => void,
 ): Playback {
-  // Match the resting artwork's sampling at the current pixel density.
-  // The sheet is stored at two thirds of the original render resolution.
-  const scale = Math.min(1, window.devicePixelRatio * 1.5 * 40 / 188)
+  const tileWidth = image.naturalWidth / columns
+  const tileHeight = image.naturalHeight / rows
+  // Keep the full tile at 2x and above. Firefox filters the canvas again
+  // when compositing Pip's rotation. At 1x, halve it to smooth the outline.
+  const scale = Math.min(1, window.devicePixelRatio / 2)
   const width = Math.round(tileWidth * scale)
   const height = Math.round(tileHeight * scale)
   context.canvas.width = width
@@ -76,8 +78,8 @@ function play(
     }
 
     if (frame !== previous) {
-      const x = (frame % 16) * tileWidth
-      const y = Math.floor(frame / 16) * tileHeight
+      const x = (frame % columns) * tileWidth
+      const y = Math.floor(frame / columns) * tileHeight
       context.clearRect(0, 0, width, height)
       context.drawImage(image, x, y, tileWidth, tileHeight, 0, 0, width, height)
     }
