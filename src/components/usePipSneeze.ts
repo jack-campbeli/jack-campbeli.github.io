@@ -38,7 +38,7 @@ function play(
   image: HTMLImageElement,
   done: () => void,
 ): Playback {
-  const { tileWidth, tileHeight, width, height } = preparePipCanvas(context, image, columns, rows, true)
+  const { tileWidth, tileHeight, width, height } = preparePipCanvas(context, image, columns, rows)
   const start = performance.now()
   let raf = 0
   let frame = -1
