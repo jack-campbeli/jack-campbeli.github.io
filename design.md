@@ -161,6 +161,8 @@ The shell uses a soft atmospheric background with fixed radial washes. This shou
 
 The header should feel compact, friendly, and quietly premium.
 
+For Pip’s artwork, motion, sprite layouts and visual checks, follow the [Pip animation fidelity baseline](docs/pip-animation.md).
+
 Current direction:
 
 - pill-shaped surfaced container, sticky
